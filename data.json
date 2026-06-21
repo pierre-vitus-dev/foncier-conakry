@@ -1,0 +1,40 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "agent@conservation.gn",
+      "password": "password123",
+      "role": "agent"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": 1,
+      "numero": "TF-2024-001",
+      "proprietaire": "Alpha Diallo",
+      "localite": "Kaloum",
+      "statut": "Validé"
+    },
+    {
+      "id": 2,
+      "numero": "TF-2024-002",
+      "proprietaire": "Marie Koita",
+      "localite": "Dixinn",
+      "statut": "En cours"
+    },
+    {
+      "id": 3,
+      "numero": "TF-2026-003",
+      "proprietaire": "Pierre Vitus KONOMOU",
+      "localite": "Ratoma",
+      "statut": "Soumis"
+    },
+    {
+      "id": 4,
+      "numero": "TF-2026-004",
+      "proprietaire": "Jean HABA",
+      "localite": "Ratoma",
+      "statut": "En cours"
+    }
+  ]
+}

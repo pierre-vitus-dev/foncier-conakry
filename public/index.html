@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Gestion Foncière - Conakry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginMapBackground"></div>
+
+<!-- PAGE LOGIN -->
+<div id="loginPage" class="page">
+<div class="login-container">
+<h1 id="appTitle">🏛️ Service Conservation Foncière</h1>
+<h2 id="appSubtitle">Conakry - Guinée</h2>
+
+<div style="text-align: right; margin-bottom: 20px;">
+<select id="languageSelector" onchange="changeLanguage(this.value)">
+<option value="fr">🇫🇷 FR</option>
+<option value="en">🇬🇧 EN</option>
+<option value="ru">🇷🇺 RU</option>
+<option value="zh">🇨🇳 ZH</option>
+</select>
+</div>
+
+<form id="loginForm">
+<input type="email" id="emailInput" placeholder="Email" required>
+<input type="password" id="passwordInput" placeholder="Mot de passe" required>
+<button type="submit" id="loginBtn">Se connecter</button>
+</form>
+<p style="text-align: center; margin-top: 20px; color: #666; font-style: italic;" id="demoText">La Digitalisation du Foncier Guinéen</p>
+</div>
+</div>
+
+<!-- PAGE TABLEAU DE BORD -->
+<div id="dashboardPage" class="page" style="display: none;">
+<div class="navbar">
+<div>
+<h1><i class="fas fa-map"></i> <span id="navTitle">Gestion Foncière</span></h1>
+</div>
+<div class="navbar-right">
+<span id="userEmail"></span>
+<select id="languageSelector2" onchange="changeLanguage(this.value)">
+<option value="fr">🇫🇷 FR</option>
+<option value="en">🇬🇧 EN</option>
+<option value="ru">🇷🇺 RU</option>
+<option value="zh">🇨🇳 ZH</option>
+</select>
+<button onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span id="logoutBtn">Déconnexion</span></button>
+</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('dossiers')"><i class="fas fa-folder"></i> <span id="dossiersTab">Dossiers</span></button>
+<button class="tab-btn" onclick="switchTab('carte')"><i class="fas fa-map-location-dot"></i> <span id="carteTab">Carte</span></button>
+</div>
+
+<!-- TAB 1 : DOSSIERS -->
+<div id="dossiers-tab" class="tab-content active">
+<div class="container">
+<button class="btn-primary" onclick="showFormModal()"><i class="fas fa-plus"></i> <span id="newDossierBtn">Nouveau Dossier</span></button>
+<table>
+<thead>
+<tr>
+<th id="tableNumero">N° Titre</th>
+<th id="tablePropietaire">Propriétaire</th>
+<th id="tableLocalite">Localité</th>
+<th id="tableStatut">Statut</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="dossiersBody"></tbody>
+</table>
+</div>
+</div>
+
+<!-- TAB 2 : CARTE -->
+<div id="carte-tab" class="tab-content">
+<div class="container">
+<div id="map" style="height: 600px; border-radius: 2px;"></div>
+</div>
+</div>
+</div>
+
+<!-- MODAL : Formulaire Nouveau Dossier -->
+<div id="formModal" class="modal">
+<div class="modal-content">
+<button class="close" onclick="closeFormModal()">&times;</button>
+<h2><i class="fas fa-file-alt"></i> <span id="formTitle">Créer un Nouveau Dossier</span></h2>
+<form id="newDossierForm">
+<input type="text" id="numero" placeholder="N° Titre Foncier" required>
+<input type="text" id="proprietaire" placeholder="Nom Propriétaire" required>
+<label id="labelLocalite">Localité</label>
+<select id="localite" required>
+<option value="">-- Sélectionner localité --</option>
+<option value="Kaloum">Kaloum</option>
+<option value="Dixinn">Dixinn</option>
+<option value="Ratoma">Ratoma</option>
+<option value="Coyah">Coyah</option>
+</select>
+<input type="number" id="latitude" placeholder="Latitude (optionnel)" step="0.0001">
+<input type="number" id="longitude" placeholder="Longitude (optionnel)" step="0.0001">
+<label id="labelStatut">Statut</label>
+<select id="statut" required>
+<option value="Soumis">Soumis</option>
+<option value="En cours">En cours</option>
+<option value="Validé">Validé</option>
+</select>
+<label id="labelFile">Upload Titre (PDF/Image)</label>
+<input type="file" id="fichier" accept=".pdf,.jpg,.jpeg,.png" style="margin-bottom: 15px;">
+<button type="submit" class="btn-primary"><i class="fas fa-save"></i> <span id="createBtn">Créer Dossier</span></button>
+</form>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

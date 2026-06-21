@@ -1,0 +1,19 @@
+﻿// Login page
+if (document.getElementById('appTitle')) {
+document.getElementById('appTitle').textContent = '🏛️ ' + t.appTitle;
+}
+if (document.getElementById('appSubtitle')) {
+document.getElementById('appSubtitle').textContent = t.appSubtitle;
+}
+if (document.getElementById('emailInput')) {
+document.getElementById('emailInput').placeholder = t.email;
+}
+if (document.getElementById('passwordInput')) {
+document.getElementById('passwordInput').placeholder = t.password;
+}
+if (document.getElementById('loginBtn')) {
+document.getElementById('loginBtn').textContent = t.login;
+}
+if (document.getElementById('demoText')) {
+document.getElementById('demoText').textContent = t.demoText;
+}
