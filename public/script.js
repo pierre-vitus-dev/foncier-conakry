@@ -34,7 +34,13 @@ if (document.getElementById('logoutBtn')) document.getElementById('logoutBtn').t
 if (document.getElementById('labelLocalite')) document.getElementById('labelLocalite').textContent = t.localite;
 if (document.getElementById('labelStatut')) document.getElementById('labelStatut').textContent = t.statut;
 if (document.getElementById('labelFile')) document.getElementById('labelFile').textContent = t.uploadFile;
-if (document.getElementById('tableNumero')) {
+const _applyLanguageOriginal = applyLanguage;
+applyLanguage = function(lang) {
+    _applyLanguageOriginal(lang);
+    const t = translations[lang] || translations.fr;
+    const emailSpan = document.getElementById('userEmail');
+    if (emailSpan && t.profil) emailSpan.textContent = t.profil;
+};if (document.getElementById('tableNumero')) {
 document.getElementById('tableNumero').textContent = t.numero;
 document.getElementById('tablePropietaire').textContent = t.proprietaire;
 document.getElementById('tableLocalite').textContent = t.localite;
